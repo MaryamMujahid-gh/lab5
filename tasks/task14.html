@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Responsive Data Table</title>
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+}
+body {
+    background: #f1f5f9;
+    padding: 20px;
+}
+
+/* Desktop table styles */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+thead {
+    background: #4f46e5;
+    color: white;
+}
+th, td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+th:last-child, td:last-child {
+    text-align: center;
+}
+
+/* Card layout for tablet/mobile */
+@media (max-width: 1024px) {
+    table, thead, tbody, th, td, tr {
+        display: block;
+    }
+    thead {
+        display: none;
+    }
+    tr {
+        background: white;
+        margin-bottom: 20px;
+        border-radius: 12px;
+        padding: 15px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+    td {
+        display: flex;
+        justify-content: space-between;
+        padding: 8px 0;
+        border-bottom: none;
+    }
+    td::before {
+        content: attr(data-label);
+        font-weight: 600;
+        color: #4f46e5;
+    }
+}
+
+/* Mobile adjustments */
+@media (max-width: 480px) {
+    td {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    td::before {
+        margin-bottom: 5px;
+    }
+}
+</style>
+</head>
+<body>
+
+<h2 style="margin-bottom:20px;">Responsive Data Table</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Order ID</th>
+            <th>Customer</th>
+            <th>Status</th>
+            <th>Total</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td data-label="Order ID">#001</td>
+            <td data-label="Customer">John Doe</td>
+            <td data-label="Status">Pending</td>
+            <td data-label="Total">$120</td>
+        </tr>
+        <tr>
+            <td data-label="Order ID">#002</td>
+            <td data-label="Customer">Jane Smith</td>
+            <td data-label="Status">Completed</td>
+            <td data-label="Total">$320</td>
+        </tr>
+        <tr>
+            <td data-label="Order ID">#003</td>
+            <td data-label="Customer">Bob Johnson</td>
+            <td data-label="Status">Shipped</td>
+            <td data-label="Total">$240</td>
+        </tr>
+        <tr>
+            <td data-label="Order ID">#004</td>
+            <td data-label="Customer">Alice Lee</td>
+            <td data-label="Status">Cancelled</td>
+            <td data-label="Total">$50</td>
+        </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

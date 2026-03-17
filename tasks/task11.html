@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Responsive CSS Grid Magazine Layout</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* Body styling */
+body {
+    background: #f1f5f9;
+    padding: 20px;
+}
+
+/* Grid container */
+.magazine {
+    display: grid;
+    grid-template-columns: 2fr 3fr 2fr 1fr;
+    grid-template-rows: auto;
+    gap: 20px;
+    grid-template-areas:
+        "feature feature main sidebar"
+        "feature feature main sidebar"
+        "article1 article2 main sidebar"
+        "article3 article4 main sidebar";
+}
+
+/* Grid items */
+.feature { grid-area: feature; background: #4f46e5; color: white; padding: 20px; border-radius: 12px; }
+.main { grid-area: main; background: white; padding: 20px; border-radius: 12px; box-shadow: 0 6px 15px rgba(0,0,0,0.1);}
+.sidebar { grid-area: sidebar; background: #1e293b; color: white; padding: 20px; border-radius: 12px; }
+.article1 { grid-area: article1; background: #fbbf24; padding: 20px; border-radius: 12px; }
+.article2 { grid-area: article2; background: #f97316; padding: 20px; border-radius: 12px; }
+.article3 { grid-area: article3; background: #10b981; padding: 20px; border-radius: 12px; }
+.article4 { grid-area: article4; background: #3b82f6; padding: 20px; border-radius: 12px; }
+
+/* Typography */
+h1 { font-size: 28px; margin-bottom: 10px; }
+h2 { font-size: 22px; margin-bottom: 8px; }
+p { font-size: 16px; line-height: 1.5; }
+
+/* Images inside grid items */
+img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin-top: 10px;
+}
+
+/* Tablet: simplified symmetric grid */
+@media (max-width: 1024px) {
+    .magazine {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-areas:
+            "feature main"
+            "article1 article2"
+            "article3 article4"
+            "sidebar sidebar";
+    }
+    h1 { font-size: 26px; }
+    h2 { font-size: 20px; }
+}
+
+/* Mobile: single column layout */
+@media (max-width: 768px) {
+    .magazine {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "feature"
+            "main"
+            "article1"
+            "article2"
+            "article3"
+            "article4"
+            "sidebar";
+    }
+    h1 { font-size: 22px; }
+    h2 { font-size: 18px; }
+    p { font-size: 14px; }
+}
+</style>
+</head>
+<body>
+
+<div class="magazine">
+    <div class="feature">
+        <h1>Featured Story</h1>
+        <p>This is the main feature section with an engaging headline and summary text. Resize to see how the layout adapts.</p>
+        <img src="https://picsum.photos/600/300?1" alt="Feature Image">
+    </div>
+
+    <div class="main">
+        <h2>Main Content</h2>
+        <p>This is the primary content area for the magazine. Articles, news, and editorials appear here.</p>
+        <img src="https://picsum.photos/400/300?2" alt="Main Content Image">
+    </div>
+
+    <div class="sidebar">
+        <h2>Sidebar</h2>
+        <p>Related links, ads, or additional content can go here.</p>
+        <img src="https://picsum.photos/200/300?3" alt="Sidebar Image">
+    </div>
+
+    <div class="article1">
+        <h2>Article 1</h2>
+        <p>Short article summary with small image.</p>
+        <img src="https://picsum.photos/300/200?4" alt="Article 1 Image">
+    </div>
+
+    <div class="article2">
+        <h2>Article 2</h2>
+        <p>Another article summary for the magazine grid layout demonstration.</p>
+        <img src="https://picsum.photos/300/200?5" alt="Article 2 Image">
+    </div>
+
+    <div class="article3">
+        <h2>Article 3</h2>
+        <p>Content blocks are responsive and scale for readability.</p>
+        <img src="https://picsum.photos/300/200?6" alt="Article 3 Image">
+    </div>
+
+    <div class="article4">
+        <h2>Article 4</h2>
+        <p>Images and typography adjust according to screen width.</p>
+        <img src="https://picsum.photos/300/200?7" alt="Article 4 Image">
+    </div>
+</div>
+
+</body>
+</html>

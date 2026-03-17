@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flexbox Card Layout</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(120deg, #eef2ff, #f8fafc);
+        padding: 40px;
+    }
+
+    h1 {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    /* Container */
+    .card-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    /* Card */
+    .card {
+        flex: 1 1 calc(33.333% - 20px);
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        display: flex;
+        flex-direction: column;
+        padding: 20px;
+        transition: 0.3s;
+    }
+
+    .card:hover {
+        transform: translateY(-5px);
+    }
+
+    /* Content */
+    .card-content {
+        flex: 1; /* pushes actions to bottom */
+    }
+
+    .card h3 {
+        margin-bottom: 10px;
+    }
+
+    .card p {
+        color: #555;
+        line-height: 1.5;
+    }
+
+    /* Actions at bottom */
+    .card-actions {
+        margin-top: 20px;
+        text-align: right;
+    }
+
+    button {
+        padding: 10px 15px;
+        border: none;
+        border-radius: 8px;
+        background: #4f46e5;
+        color: white;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #3730a3;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+        .card {
+            flex: 1 1 calc(50% - 20px);
+        }
+    }
+
+    @media (max-width: 600px) {
+        .card {
+            flex: 1 1 100%;
+        }
+    }
+
+</style>
+</head>
+
+<body>
+
+<h1>✨ Flexbox Card Layout</h1>
+
+<div class="card-container">
+
+    <div class="card">
+        <div class="card-content">
+            <h3>Card One</h3>
+            <p>Short content.</p>
+        </div>
+        <div class="card-actions">
+            <button>Read More</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-content">
+            <h3>Card Two</h3>
+            <p>This card has a bit more content to show how equal height is maintained across all cards in the row.</p>
+        </div>
+        <div class="card-actions">
+            <button>Read More</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-content">
+            <h3>Card Three</h3>
+            <p>
+                This card contains even more content. The Flexbox layout ensures that all cards remain equal height,
+                and the button stays aligned at the bottom regardless of content length.
+            </p>
+        </div>
+        <div class="card-actions">
+            <button>Read More</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-content">
+            <h3>Card Four</h3>
+            <p>Another short one.</p>
+        </div>
+        <div class="card-actions">
+            <button>Read More</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-content">
+            <h3>Card Five</h3>
+            <p>Medium length content for visual balance.</p>
+        </div>
+        <div class="card-actions">
+            <button>Read More</button>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

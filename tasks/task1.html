@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Display Property Showcase</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        h2 {
+            margin-top: 40px;
+            border-bottom: 2px solid #333;
+        }
+
+        .box {
+            padding: 15px;
+            margin: 10px;
+            background-color: lightblue;
+            border: 2px solid #333;
+        }
+
+        /* Block */
+        .block {
+            display: block;
+            width: 200px;
+        }
+
+        /* Inline */
+        .inline {
+            display: inline;
+            background-color: lightcoral;
+        }
+
+        /* Inline-block */
+        .inline-block {
+            display: inline-block;
+            width: 150px;
+            background-color: lightgreen;
+        }
+
+        /* Table Layout */
+        .table {
+            display: table;
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+        }
+
+        .row {
+            display: table-row;
+        }
+
+        .cell {
+            display: table-cell;
+            border: 1px solid black;
+            padding: 10px;
+            background-color: #f2f2f2;
+        }
+
+        /* Hidden elements */
+        .hide-mobile {
+            background-color: pink;
+        }
+
+        .hide-desktop {
+            background-color: lightyellow;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            body {
+                background-color: #f9f9f9;
+            }
+
+            .inline-block {
+                display: block;
+                width: 100%;
+            }
+
+            .hide-mobile {
+                display: none;
+            }
+        }
+
+        @media (min-width: 769px) {
+            .hide-desktop {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>CSS Display Property Showcase</h1>
+
+    <!-- Block vs Inline vs Inline-block -->
+    <h2>1. Block vs Inline vs Inline-block</h2>
+
+    <div class="box block">Block Element 1</div>
+    <div class="box block">Block Element 2</div>
+
+    <span class="box inline">Inline 1</span>
+    <span class="box inline">Inline 2</span>
+
+    <div>
+        <div class="box inline-block">Inline-block 1</div>
+        <div class="box inline-block">Inline-block 2</div>
+    </div>
+
+    <!-- Table Display -->
+    <h2>2. Table Display (No Table Tag)</h2>
+
+    <div class="table">
+        <div class="row">
+            <div class="cell">Name</div>
+            <div class="cell">Age</div>
+            <div class="cell">City</div>
+        </div>
+        <div class="row">
+            <div class="cell">Ali</div>
+            <div class="cell">22</div>
+            <div class="cell">Lahore</div>
+        </div>
+        <div class="row">
+            <div class="cell">Sara</div>
+            <div class="cell">25</div>
+            <div class="cell">Karachi</div>
+        </div>
+    </div>
+
+    <!-- Hidden Elements -->
+    <h2>3. Hidden Elements (Responsive)</h2>
+
+    <div class="box hide-mobile">
+        This box is hidden on MOBILE screens (max-width: 768px)
+    </div>
+
+    <div class="box hide-desktop">
+        This box is hidden on DESKTOP screens (min-width: 769px)
+    </div>
+
+    <!-- Responsive Behavior -->
+    <h2>4. Responsive Behavior</h2>
+
+    <p>
+        Resize the browser window:
+        <ul>
+            <li>Inline-block elements become block on smaller screens</li>
+            <li>Background color changes</li>
+            <li>Some elements hide depending on screen size</li>
+        </ul>
+    </p>
+
+</body>
+</html>
