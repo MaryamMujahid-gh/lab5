@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Float-Based Magazine Layout</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        background: #f4f4f4;
+    }
+
+    .container {
+        width: 90%;
+        margin: auto;
+        overflow: hidden; /* clearfix alternative */
+    }
+
+    header {
+        background: #333;
+        color: #fff;
+        padding: 20px;
+        text-align: center;
+    }
+
+    /* Layout */
+    .main {
+        float: left;
+        width: 70%;
+        padding: 20px;
+        background: #fff;
+    }
+
+    .sidebar {
+        float: right;
+        width: 30%;
+        padding: 20px;
+        background: #ddd;
+    }
+
+    /* Multi-column text */
+    .columns {
+        column-count: 3;
+        column-gap: 20px;
+        text-align: justify;
+    }
+
+    /* Wrapped images */
+    .float-img-left {
+        float: left;
+        width: 150px;
+        margin: 10px 15px 10px 0;
+    }
+
+    .float-img-right {
+        float: right;
+        width: 150px;
+        margin: 10px 0 10px 15px;
+    }
+
+    img {
+        width: 100%;
+    }
+
+    /* Clear floats */
+    .clearfix::after {
+        content: "";
+        display: block;
+        clear: both;
+    }
+
+    footer {
+        clear: both;
+        text-align: center;
+        padding: 15px;
+        background: #333;
+        color: #fff;
+        margin-top: 20px;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 900px) {
+        .columns {
+            column-count: 2;
+        }
+    }
+
+    @media (max-width: 600px) {
+        .main, .sidebar {
+            float: none;
+            width: 100%;
+        }
+
+        .columns {
+            column-count: 1;
+        }
+
+        .float-img-left,
+        .float-img-right {
+            float: none;
+            display: block;
+            margin: 10px auto;
+            width: 80%;
+        }
+    }
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>My Magazine</h1>
+    <p>Float-Based Layout Demo</p>
+</header>
+
+<div class="container clearfix">
+
+    <!-- Main Content -->
+    <div class="main">
+        <h2>Featured Article</h2>
+
+        <img src="https://via.placeholder.com/150" class="float-img-left" alt="left image">
+        <img src="https://via.placeholder.com/150" class="float-img-right" alt="right image">
+
+        <p>
+            This is a magazine-style layout using only floats. Images float to the left and right, allowing text to wrap around them naturally. This mimics traditional newspaper or magazine formatting.
+        </p>
+
+        <p>
+            As the screen size changes, the layout adjusts using media queries. On smaller devices, the layout becomes a single column, and floated images stack neatly.
+        </p>
+
+        <h3>Multi-Column Section</h3>
+        <div class="columns">
+            <p>
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed non risus. Suspendisse lectus tortor, dignissim sit amet, adipiscing nec, ultricies sed, dolor.
+            </p>
+            <p>
+                Cras elementum ultrices diam. Maecenas ligula massa, varius a, semper congue, euismod non, mi.
+            </p>
+            <p>
+                Proin porttitor, orci nec nonummy molestie, enim est eleifend mi, non fermentum diam nisl sit amet erat.
+            </p>
+            <p>
+                Duis semper. Duis arcu massa, scelerisque vitae, consequat in, pretium a, enim.
+            </p>
+        </div>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>Sidebar</h2>
+        <p>This sidebar is floated to the right.</p>
+        <p>On mobile devices, it moves below the main content.</p>
+    </div>
+
+</div>
+
+<footer>
+    <p>© 2026 Magazine Layout</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSS Grid Photo Gallery</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Segoe UI', sans-serif;
+        background: #f1f5f9;
+        padding: 30px;
+    }
+
+    h1 {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    /* ===== GRID CONTAINER ===== */
+    .gallery {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        grid-auto-rows: 200px;
+        gap: 15px;
+        grid-template-areas:
+            "a a b c"
+            "a a d d"
+            "e f d d"
+            "g h i j";
+    }
+
+    /* ===== ITEMS ===== */
+    .item {
+        position: relative;
+        overflow: hidden;
+        border-radius: 12px;
+    }
+
+    .item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.4s ease;
+    }
+
+    /* Hover Overlay */
+    .overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.6);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: 0.3s;
+        font-size: 18px;
+        letter-spacing: 1px;
+    }
+
+    .item:hover img {
+        transform: scale(1.1);
+    }
+
+    .item:hover .overlay {
+        opacity: 1;
+    }
+
+    /* ===== GRID AREAS ===== */
+    .a { grid-area: a; }
+    .b { grid-area: b; }
+    .c { grid-area: c; }
+    .d { grid-area: d; }
+    .e { grid-area: e; }
+    .f { grid-area: f; }
+    .g { grid-area: g; }
+    .h { grid-area: h; }
+    .i { grid-area: i; }
+    .j { grid-area: j; }
+
+    /* ===== RESPONSIVE ===== */
+
+    /* Tablet */
+    @media (max-width: 900px) {
+        .gallery {
+            grid-template-columns: repeat(2, 1fr);
+            grid-template-areas:
+                "a b"
+                "c d"
+                "e f"
+                "g h"
+                "i j";
+        }
+    }
+
+    /* Mobile */
+    @media (max-width: 600px) {
+        .gallery {
+            grid-template-columns: 1fr;
+            grid-template-areas:
+                "a"
+                "b"
+                "c"
+                "d"
+                "e"
+                "f"
+                "g"
+                "h"
+                "i"
+                "j";
+        }
+    }
+
+</style>
+</head>
+
+<body>
+
+<h1>📸 CSS Grid Photo Gallery</h1>
+
+<div class="gallery">
+
+    <div class="item a">
+        <img src="images/img1.jpg">
+        <div class="overlay">Photo A</div>
+    </div>
+
+    <div class="item b">
+        <img src="images/img2.jpg">
+        <div class="overlay">Photo B</div>
+    </div>
+
+    <div class="item c">
+        <img src="images/img3.jpg">
+        <div class="overlay">Photo C</div>
+    </div>
+
+    <div class="item d">
+        <img src="images/img4.jpg">
+        <div class="overlay">Photo D</div>
+    </div>
+
+    <div class="item e">
+        <img src="images/img5.jpg">
+        <div class="overlay">Photo E</div>
+    </div>
+
+    <div class="item f">
+        <img src="https://picsum.photos/400/300?6">
+        <div class="overlay">Photo F</div>
+    </div>
+
+    <div class="item g">
+        <img src="https://picsum.photos/400/400?7">
+        <div class="overlay">Photo G</div>
+    </div>
+
+    <div class="item h">
+        <img src="images/img1.jpg">
+        <div class="overlay">Photo H</div>
+    </div>
+
+    <div class="item i">
+        <img src="images/img6.jpg">
+        <div class="overlay">Photo I</div>
+    </div>
+
+    <div class="item j">
+        <img src="images/img4.jpg">
+        <div class="overlay">Photo J</div>
+    </div>
+
+</div>
+
+</body>
+</html>

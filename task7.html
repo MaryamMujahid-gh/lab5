@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Holy Grail - Float</title>
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+header, footer {
+    background: #4f46e5;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+.container {
+    overflow: hidden; /* clearfix */
+}
+.sidebar-left, .sidebar-right {
+    width: 20%;
+    background: #e2e8f0;
+    padding: 20px;
+    float: left;
+}
+.sidebar-right {
+    float: right;
+}
+.main {
+    margin: 0 20%;
+    background: #f8fafc;
+    padding: 20px;
+    min-height: 300px;
+}
+/* Responsive: collapse sidebars */
+@media (max-width: 768px) {
+    .sidebar-left, .sidebar-right, .main {
+        float: none;
+        width: 100%;
+        margin: 0;
+    }
+}
+</style>
+</head>
+<body>
+<header>Header</header>
+<div class="container">
+    <div class="sidebar-left">Left Sidebar</div>
+    <div class="sidebar-right">Right Sidebar</div>
+    <div class="main">Main Content</div>
+</div>
+<footer>Footer</footer>
+</body>
+</html>

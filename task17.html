@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Responsive Utility Classes - Beautiful Demo</title>
+<style>
+  /* Reset & base styling */
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f4f6f8;
+    color: #333;
+    padding: 20px;
+  }
+  h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #1a73e8;
+  }
+
+  /* Box style */
+  .box {
+    border-radius: 10px;
+    background: #fff;
+    border: 1px solid #ddd;
+    padding: 20px;
+    margin: 10px;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+  }
+
+  /* Breakpoints */
+  @media (max-width: 575.98px) {
+    .d-sm-none { display: none !important; }
+    .d-sm-block { display: block !important; }
+    .text-sm-left { text-align: left !important; }
+    .text-sm-center { text-align: center !important; }
+    .text-sm-right { text-align: right !important; }
+    .m-sm-1 { margin: 0.25rem !important; }
+    .m-sm-2 { margin: 0.5rem !important; }
+    .p-sm-1 { padding: 0.25rem !important; }
+    .p-sm-2 { padding: 0.5rem !important; }
+    .flex-sm { display: flex !important; }
+    .flex-sm-column { display: flex !important; flex-direction: column !important; }
+    .flex-sm-row { display: flex !important; flex-direction: row !important; }
+  }
+
+  @media (min-width: 576px) and (max-width: 767.98px) {
+    .d-md-none { display: none !important; }
+    .d-md-block { display: block !important; }
+    .text-md-left { text-align: left !important; }
+    .text-md-center { text-align: center !important; }
+    .text-md-right { text-align: right !important; }
+    .m-md-1 { margin: 0.25rem !important; }
+    .m-md-2 { margin: 0.5rem !important; }
+    .p-md-1 { padding: 0.25rem !important; }
+    .p-md-2 { padding: 0.5rem !important; }
+    .flex-md { display: flex !important; }
+    .flex-md-column { display: flex !important; flex-direction: column !important; }
+    .flex-md-row { display: flex !important; flex-direction: row !important; }
+  }
+
+  @media (min-width: 768px) {
+    .d-lg-none { display: none !important; }
+    .d-lg-block { display: block !important; }
+    .text-lg-left { text-align: left !important; }
+    .text-lg-center { text-align: center !important; }
+    .text-lg-right { text-align: right !important; }
+    .m-lg-1 { margin: 0.25rem !important; }
+    .m-lg-2 { margin: 0.5rem !important; }
+    .p-lg-1 { padding: 0.25rem !important; }
+    .p-lg-2 { padding: 0.5rem !important; }
+    .flex-lg { display: flex !important; }
+    .flex-lg-column { display: flex !important; flex-direction: column !important; }
+    .flex-lg-row { display: flex !important; flex-direction: row !important; }
+  }
+
+  /* Flex container styling for demo */
+  .flex-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 20px;
+  }
+
+  /* Colored boxes for better visual distinction */
+  .box:nth-child(1) { background: #ffebee; border-color: #f44336; color: #c62828; }
+  .box:nth-child(2) { background: #e3f2fd; border-color: #2196f3; color: #1565c0; }
+  .box:nth-child(3) { background: #e8f5e9; border-color: #4caf50; color: #2e7d32; }
+  .box:nth-child(4) { background: #fff3e0; border-color: #ff9800; color: #ef6c00; }
+</style>
+</head>
+<body>
+
+<h2>Beautiful Responsive Utility Classes</h2>
+
+<!-- Show/hide elements -->
+<div class="box d-sm-none d-md-block d-lg-none">
+  👀 Visible on medium screens only
+</div>
+<div class="box d-sm-block d-md-none d-lg-block">
+  🚫 Hidden on medium screens
+</div>
+
+<!-- Responsive spacing -->
+<div class="box m-sm-1 m-md-2 m-lg-2 p-sm-1 p-md-2 p-lg-2">
+  ✨ Responsive spacing (margin & padding)
+</div>
+
+<!-- Text alignment -->
+<div class="box text-sm-left text-md-center text-lg-right">
+  📝 Responsive text alignment
+</div>
+
+<!-- Flexbox utilities -->
+<div class="flex-sm flex-md-row flex-lg-column flex-container">
+  <div class="box">Flex item 1</div>
+  <div class="box">Flex item 2</div>
+  <div class="box">Flex item 3</div>
+</div>
+
+</body>
+</html>
